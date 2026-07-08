@@ -1,0 +1,81 @@
+{
+  "resolution": "full-hd",
+  "fps": 30,
+  "quality": "high",
+  "scenes": [
+    {
+      "duration": 3,
+      "background-color": "#000000",
+      "elements": [
+        {
+          "type": "image",
+          "src": "https://cdn.example.com/photos/hero.jpg",
+          "fit": "cover",
+          "effects": [{ "use": "pop-in" }]
+        },
+        {
+          "type": "text",
+          "text": "Big News Today",
+          "settings": {
+            "font-family": "Montserrat",
+            "font-size": 84,
+            "font-weight": 700,
+            "font-color": "#ffffff",
+            "text-align": "center",
+            "vertical-position": "center",
+            "horizontal-position": "center"
+          },
+          "effects": [{ "use": "word-reveal" }]
+        }
+      ],
+      "transition": { "style": "fade", "duration": 0.5 }
+    },
+    {
+      "duration": 3,
+      "background-color": "#000000",
+      "elements": [
+        {
+          "type": "image",
+          "src": "https://cdn.example.com/photos/detail.jpg",
+          "fit": "cover",
+          "effects": [{ "use": "blur-in", "duration": 0.8 }]
+        },
+        {
+          "type": "text",
+          "text": "typed out, character by character",
+          "settings": {
+            "font-family": "Roboto Mono",
+            "font-size": 48,
+            "font-color": "#ffffff",
+            "text-align": "center",
+            "vertical-position": "bottom",
+            "horizontal-position": "center"
+          },
+          "effects": [
+            {
+              "animations": [
+                {
+                  "type": "fade",
+                  "role": "in",
+                  "duration": 0.05,
+                  "easing": "linear",
+                  "target": "char",
+                  "stagger": 0.04
+                },
+                {
+                  "type": "slide",
+                  "role": "in",
+                  "direction": "from-bottom",
+                  "distance": 16,
+                  "duration": 0.2,
+                  "target": "char",
+                  "stagger": 0.04
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
