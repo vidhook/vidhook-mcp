@@ -56,6 +56,11 @@ You never pass an API key as a tool argument — it lives only in the server's e
   auto (longest contained element).
 - **Transitions** are set on a scene and apply to the boundary **to the next scene** (ignored on the
   last scene); 58 styles, unknown styles fall back to `fade`.
+- **Effects** (`effects` on any element): entrance/exit/loop animations, either a named built-in
+  (`{ "use": "pop-in" }` — `fade`, `slide-fade`, `pop-in`, `blur-in`, `typewriter`, `word-reveal`,
+  `pulse`, `shake`) or an inline `{ "animations": [...] }` (fade/slide/scale/blur). `word`/`char`
+  targets (and the `typewriter`/`word-reveal` presets) are **text-only** — a 400 error on other
+  element types.
 
 Full field-by-field reference (every field, default, and constraint, plus the 58 transition styles
 and resolution dimensions): **`reference/schema-cheatsheet.md`**. Read it when you need exact ranges
@@ -85,6 +90,9 @@ that matches the request, copy its structure, and swap in real asset URLs.
   `pan` (8 directions) with `pan-distance`.
 - **Scene transitions + duration semantics** → `examples/transitions.json`. Different transition
   styles between scenes, plus `duration: -1` (auto/intrinsic) on a scene and its video.
+- **Element effects / animations** → `examples/effects.json`. Named built-ins (`pop-in` on an image,
+  `word-reveal` on a title, `blur-in`) plus an inline `animations` array (char-staggered fade+slide
+  on text). Shows both `effects` forms and the text-only `char` target.
 - **Everything together** → `examples/composite.json`. `video` + Ken Burns `image` + `text`
   overlays + Movie-level `audio` BGM + a scene transition.
 

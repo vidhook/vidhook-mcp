@@ -56,6 +56,7 @@ Use `custom` + `width`/`height` only for sizes outside this list.
 | `width`, `height` | number | — | Element box size. |
 | `z-index` | int -99..99 | `0` | Stacking order. |
 | `fade-in`, `fade-out` | number (s) | — | Fade durations. |
+| `effects` | Effect[] | `[]` | Entrance/exit/loop animations. See **Effects** below. `word`/`char` targets are **text-only**. |
 
 > Unknown fields are silently dropped — every element type is strict. If a field you set has no
 > effect, check its spelling and that it belongs to that element type.
@@ -129,6 +130,57 @@ element is ignored.
 
 For full-movie BGM, put the audio element at the **Movie level** (`elements`) with `duration: -2`
 (match the whole movie) and `loop: -1`.
+
+## Effects (element animations)
+
+Any element can carry `effects` — an array of animations applied over its own timeline. Two forms
+(mixable in the same array):
+
+**Named built-in** — `{ "use": "<name>", ...timing overrides }`. Ready-made presets. Optional
+overrides: `duration`, `delay`, `easing`, `target`, `stagger` (they replace the preset's values).
+
+| `use` | Effect | Notes |
+| --- | --- | --- |
+| `fade` | Fade in **and** out | opacity 0→1 on enter, 1→0 on exit |
+| `slide-fade` | Slide up + fade in | enters from below (`from-bottom`, 48px) |
+| `pop-in` | Scale-up + fade in | 0.8→1 scale |
+| `blur-in` | Deblur + fade in | 8px→0 blur |
+| `typewriter` | Char-by-char reveal | **text only** (`target: char`, `stagger: 0.05`) |
+| `word-reveal` | Word-by-word slide+fade | **text only** (`target: word`, `stagger: 0.12`) |
+| `pulse` | Looping scale 0.95↔1.05 | infinite, alternating |
+| `shake` | Looping horizontal jitter | infinite, alternating |
+
+**Inline** — `{ "animations": [ Animation, ... ] }` (at least 1). Compose raw animations yourself;
+multiple animations layer per channel (opacity multiplies, transform/filter concatenate).
+
+### Animation
+
+`type` discriminates four kinds. All share the common params below.
+
+| Common param | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `type` | `fade`/`slide`/`scale`/`blur` | — | **Required.** Discriminator. |
+| `role` | `in`/`out`/`loop` | `in` | `in` = entrance, `out` = exit, `loop` = oscillate over the full length. |
+| `duration` | number > 0 (s) | `0.5` | Window length (for `loop`: one leg). |
+| `easing` | `linear`/`ease-in`/`ease-out`/`ease-in-out` | `ease-out` | |
+| `delay` | number ≥ 0 (s) | `0` | Start delay. |
+| `target` | `block`/`word`/`char` | `block` | `block` = whole element; `word`/`char` = per unit (**text only** — rejected on video/image/audio with a 400). |
+| `stagger` | number ≥ 0 (s) | `0` | Per-unit start offset (with `word`/`char`). |
+| `iterations` | int ≥ -1 | `-1` | Loop repeat count, `-1` = infinite. Ignored for `in`/`out`. |
+| `alternate` | boolean | `true` | Loop back-and-forth around identity. Ignored for `in`/`out`. |
+
+Per-type extra fields:
+
+| `type` | Extra fields |
+| --- | --- |
+| `fade` | — (opacity only) |
+| `slide` | `direction` (`from-bottom`/`from-top`/`from-left`/`from-right`, default `from-bottom`), `distance` (px, default `48`) |
+| `scale` | `from` (default `0.8`), `to` (default `1`) |
+| `blur` | `from` (px ≥ 0, default `8`), `to` (px ≥ 0, default `0`) |
+
+> **text-only rule**: `word`/`char` targets (and the `typewriter`/`word-reveal` presets, which use
+> them) are valid **only on `text` elements**. Using them on `video`/`image`/`audio` is a 400 error,
+> not a silent downgrade.
 
 ## Transition
 
